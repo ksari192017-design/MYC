@@ -1,0 +1,22 @@
+# Robots.txt for TYC Organisation
+# Controls crawler access for search engines
+
+# Allow all bots to access the site
+User-agent: *
+Allow: /
+
+# Disallow access to admin and private areas
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+Disallow: /login/
+Disallow: /register/
+
+# Allow access to important files
+Allow: /images/
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+
+# Sitemap location
+Sitemap: https://tycorganisation.netlify.app/sitemap.xml

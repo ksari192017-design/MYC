@@ -1,0 +1,31 @@
+# Netlify Headers
+# Security and performance headers
+
+/*
+  # Security Headers
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+  # Basic CSP (Content Security Policy)
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https:; script-src 'self' 'unsafe-inline' https:;
+
+  # Performance Headers
+  Cache-Control: public, max-age=0, must-revalidate
+*/
+
+# HTML files - no caching
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+*/
+
+# Asset files - long-term caching
+/*.(css|js|png|jpg|jpeg|gif|svg|ico|webp|avif)
+  Cache-Control: public, max-age=31536000, immutable
+*/
+
+# Manifest and other special files
+/*.(json|xml|txt)
+  Cache-Control: public, max-age=86400
+*/
